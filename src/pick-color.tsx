@@ -185,18 +185,20 @@ export default function PickColor() {
 			isLoading={isLoading}
 			searchBarPlaceholder="Pick a color from your screen..."
 		>
-			<List.Item
-				title="🎨 Pick Color from Screen"
-				subtitle="Click anywhere on your screen to pick a color"
-				actions={
-					<ActionPanel>
-						<Action
-							title="Pick Color"
-							onAction={pickColor}
-						/>
-					</ActionPanel>
-				}
-			/>
+			<List.Section title="Color Picker">
+				<List.Item
+					title="🎨 Pick Color from Screen"
+					subtitle="Click anywhere on your screen to pick a color"
+					actions={
+						<ActionPanel>
+							<Action
+								title="Pick Color"
+								onAction={pickColor}
+							/>
+						</ActionPanel>
+					}
+				/>
+			</List.Section>
 
 			{colors.length > 0 && (
 				<List.Section title="Color History">
