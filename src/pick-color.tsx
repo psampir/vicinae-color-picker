@@ -1,4 +1,4 @@
-import { Action, ActionPanel, List, showToast, Toast, Clipboard, environment } from "@vicinae/api";
+import { Action, ActionPanel, List, showToast, Toast, Clipboard, Icon } from "@vicinae/api";
 import { useState, useEffect } from "react";
 import { exec } from "child_process";
 import { promisify } from "util";
@@ -157,6 +157,7 @@ export default function PickColor() {
 					{colors.map((color, index) => (
 						<List.Item
 							key={`${color.hex}-${index}`}
+							icon={{ source: Icon.CircleFilled, tintColor: color.hex }}
 							title={color.hex}
 							subtitle={color.rgb}
 							accessories={[
