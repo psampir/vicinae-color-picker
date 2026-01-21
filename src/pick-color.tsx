@@ -1,4 +1,4 @@
-import { Action, ActionPanel, List, showToast, Toast, Clipboard, Icon } from "@vicinae/api";
+import { Action, ActionPanel, List, showToast, Toast, Clipboard, Icon, LocalStorage, getPreferenceValues } from "@vicinae/api";
 import { useState, useEffect } from "react";
 import { exec } from "child_process";
 import { promisify } from "util";
@@ -14,7 +14,21 @@ interface ColorEntry {
 	timestamp: Date;
 }
 
+interface Preferences {
+	historySize: string;
+}
+
 let imageMagickCommand: string | null = null;
+
+function getHistorySize(): number {
+	try {
+		const prefs = getPreferenceValues<Preferences>();
+		const size = Number.parseInt(prefs.historySize || "20");
+		return Math.max(10, Math.min(100, size));
+	} catch {
+		return 20;
+	}
+}
 
 async function detectImageMagickCommand(): Promise<string> {
 	if (imageMagickCommand) return imageMagickCommand;
@@ -57,11 +71,38 @@ async function checkDependencies(): Promise<{ missing: string[] }> {
 
 export default function PickColor() {
 	const [colors, setColors] = useState<ColorEntry[]>([]);
-	const [isLoading, setIsLoading] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
+		loadColorHistory();
 		checkDependenciesOnMount();
 	}, []);
+
+	async function loadColorHistory() {
+		try {
+			const stored = await LocalStorage.getItem("color-history");
+			if (stored && typeof stored === "string") {
+				const parsed = JSON.parse(stored);
+				const colorHistory = parsed.map((c: any) => ({
+					...c,
+					timestamp: new Date(c.timestamp),
+				}));
+				setColors(colorHistory);
+			}
+		} catch (error) {
+			console.error("Failed to load color history:", error);
+		} finally {
+			setIsLoading(false);
+		}
+	}
+
+	async function saveColorHistory(newColors: ColorEntry[]) {
+		try {
+			await LocalStorage.setItem("color-history", JSON.stringify(newColors));
+		} catch (error) {
+			console.error("Failed to save color history:", error);
+		}
+	}
 
 	async function checkDependenciesOnMount() {
 		const { missing } = await checkDependencies();
@@ -73,6 +114,8 @@ export default function PickColor() {
 				message: `Please install: ${missing.join(", ")}`,
 			});
 		}
+		
+		setIsLoading(false);
 	}
 
 	async function pickColor() {
@@ -118,7 +161,10 @@ export default function PickColor() {
 				timestamp: new Date(),
 			};
 
-			setColors([newColor, ...colors.slice(0, 9)]);
+			const maxHistory = getHistorySize();
+			const updatedColors = [newColor, ...colors.slice(0, maxHistory - 1)];
+			setColors(updatedColors);
+			await saveColorHistory(updatedColors);
 
 			toast.style = Toast.Style.Success;
 			toast.title = "Color picked!";
