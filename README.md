@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/extension_icon.png" width="128" height="128" alt="Color Picker Icon">
+</p>
+
 # Color Picker - Vicinae Extension
 
 Pick any color from your screen and copy as hex to clipboard.
