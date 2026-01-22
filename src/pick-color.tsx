@@ -187,7 +187,8 @@ export default function PickColor() {
 		>
 			<List.Section title="Color Picker">
 				<List.Item
-					title="🎨 Pick Color from Screen"
+					icon="extension_icon.png"
+					title="Pick Color from Screen"
 					subtitle="Click anywhere on your screen to pick a color"
 					actions={
 						<ActionPanel>
