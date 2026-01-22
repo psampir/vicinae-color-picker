@@ -1,1 +1,77 @@
-# color-picker-vicinae
+# Color Picker - Vicinae Extension
+
+Pick any color from your screen and copy as hex to clipboard.
+
+## Features
+
+- 🎨 Pick colors from anywhere on your screen
+- 📋 Automatically copy hex value to clipboard
+- 🕐 View color history
+- 🌊 Works on **all Wayland compositors** (GNOME, KDE, Sway, Hyprland, River, etc.)
+
+## Installation
+
+### Prerequisites
+
+This extension requires the following tools to be installed:
+
+```bash
+# Arch Linux / CachyOS
+sudo pacman -S grim slurp imagemagick
+
+# Fedora
+sudo dnf install grim slurp ImageMagick
+
+# Ubuntu/Debian
+sudo apt install grim slurp imagemagick
+
+# NixOS
+nix-shell -p grim slurp imagemagick
+```
+
+### Install Extension
+
+1. Clone or download this extension to your Vicinae extensions directory
+2. Run `npm install` in the extension directory
+3. Run `npm run build` to compile
+4. Restart Vicinae or reload extensions
+
+## Usage
+
+1. Open Vicinae launcher
+2. Type "Color Picker" or use the shortcut
+3. Click on "Pick Color from Screen"
+4. Click on any pixel on your screen
+5. The hex value is automatically copied to your clipboard
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Development mode with hot reload
+npm run dev
+
+# Build production bundle
+npm run build
+
+# Lint
+npm run lint
+```
+
+## Requirements
+
+- Vicinae >= 0.19.0
+- **Wayland compositor** (GNOME Wayland, KDE Plasma Wayland, Sway, Hyprland, River, etc.)
+- grim (universal Wayland screenshot tool)
+- slurp (universal Wayland region selector)
+- ImageMagick (color extraction)
+
+## Why grim + slurp?
+
+These are **universal Wayland tools** that work across all Wayland compositors, not tied to any specific DE or WM. This ensures maximum compatibility.
+
+## License
+
+MIT
