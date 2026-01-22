@@ -15,7 +15,34 @@ Pick any color from your screen and copy as hex to clipboard.
 
 ## Installation
 
-### Prerequisites
+### Option 1: Download Release (Easiest)
+
+1. Download the latest release from [GitHub Releases](https://github.com/psampir/color-picker-vicinae/releases)
+2. Extract the archive
+   ```bash
+   tar -xzf color-picker-vicinae-v*.tar.gz
+   ```
+3. Copy the `color-picker` folder to `~/.local/share/vicinae/extensions/`
+   ```bash
+   cp -r color-picker ~/.local/share/vicinae/extensions/
+   ```
+4. Reopen Vicinae (close and open the window)
+
+### Option 2: Build from Source
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/psampir/color-picker-vicinae.git
+   cd color-picker-vicinae
+   ```
+2. Install dependencies and build
+   ```bash
+   npm install
+   npm run build
+   ```
+3. The extension is automatically installed to `~/.local/share/vicinae/extensions/color-picker`
+
+### Prerequisites (Required for both options)
 
 This extension requires the following tools to be installed:
 
@@ -33,12 +60,7 @@ sudo apt install grim slurp imagemagick
 nix-shell -p grim slurp imagemagick
 ```
 
-### Install Extension
-
-1. Clone or download this extension to your Vicinae extensions directory
-2. Run `npm install` in the extension directory
-3. Run `npm run build` to compile
-4. Restart Vicinae or reload extensions
+**Note:** These system tools are required for the extension to work, regardless of installation method.
 
 ## Usage
 
