@@ -11,7 +11,7 @@ Pick any color from your screen and copy as hex to clipboard.
 - 🎨 Pick colors from anywhere on your screen
 - 📋 Automatically copy hex value to clipboard
 - 🕐 View color history
-- 🌊 Works on **all Wayland compositors** (GNOME, KDE, Sway, Hyprland, River, etc.)
+- 🌊 Works on **wlroots-based compositors** (Hyprland, Sway, River, etc.)
 
 ## Installation
 
@@ -89,14 +89,26 @@ npm run lint
 ## Requirements
 
 - Vicinae >= 0.19.0
-- **Wayland compositor** (GNOME Wayland, KDE Plasma Wayland, Sway, Hyprland, River, etc.)
-- grim (universal Wayland screenshot tool)
-- slurp (universal Wayland region selector)
+- **wlroots-based Wayland compositor** (Hyprland, Sway, River, etc.)
+- grim (Wayland screenshot tool)
+- slurp (Wayland region selector - requires `zwlr_layer_shell_v1` protocol)
 - ImageMagick (color extraction)
 
-## Why grim + slurp?
+## Desktop Environment Compatibility
 
-These are **universal Wayland tools** that work across all Wayland compositors, not tied to any specific DE or WM. This ensures maximum compatibility.
+✅ **Supported:**
+- Hyprland
+- Sway
+- River
+- Other wlroots-based compositors
+
+❌ **Not Supported:**
+- GNOME (Mutter compositor)
+- KDE Plasma (KWin compositor)
+
+**Why?** The extension uses `slurp` for point selection, which requires the `zwlr_layer_shell_v1` Wayland protocol. This protocol is only available in wlroots-based compositors. GNOME and KDE use their own compositor protocols that are not compatible with slurp.
+
+Support for GNOME and KDE may be added in future versions using compositor-specific tools.
 
 ## License
 
