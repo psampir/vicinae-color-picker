@@ -1,4 +1,6 @@
-<p align="center"><img src="assets/extension_icon.png" width="128" height="128" alt="Color Picker icon"></p>
+<p align="left">
+  <img src="assets/extension_icon.png" width="96" height="96" alt="Vicinae Color Picker icon">
+</p>
 
 # Vicinae Color Picker
 
